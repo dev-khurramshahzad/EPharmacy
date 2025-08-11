@@ -1,0 +1,77 @@
+﻿@model IEnumerable<EPharmacy.Models.Category>
+
+<style>
+    .service-block {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #fff;
+        transition: box-shadow 0.3s ease;
+    }
+
+        .service-block:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-block img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-block .content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+    .title-color {
+        color: #2c3e50;
+    }
+
+    .category-link {
+        text-decoration: none;
+        color: inherit;
+    }
+</style>
+
+<section class="page-title bg-1">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="block text-center">
+                    <h1 class="text-capitalize text-lg">Our Categories</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section service-2">
+    <div class="container">
+        <a href="/Home">Home</a>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 col-sm-6 mb-4 d-flex">
+                    <a href="/Home/Medicines/@item.CategoryId" class="w-100 category-link">
+                        <div class="service-block h-100">
+                            <img src="/DataFiles/@item.ImageUrl" alt="@item.CategoryName">
+                            <div class="content">
+                                <h4 class="mt-4 mb-2 title-color">@item.CategoryName</h4>
+                                <p class="mb-0">@item.Description</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>

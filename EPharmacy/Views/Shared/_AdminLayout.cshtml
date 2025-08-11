@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<title>Admin Panel - EzyPharm</title>
+	<meta content="width=device-width, initial-scale=1.0, shrink-to-fit=no" name="viewport" />
+	<link rel="icon" href="/assets/img/kaiadmin/favicon.ico" type="image/x-icon" />
+
+	<!-- Fonts and icons -->
+	<script src="/assets/js/plugin/webfont/webfont.min.js"></script>
+	<script>
+		WebFont.load({
+			google: { families: ["Public Sans:300,400,500,600,700"] },
+			custom: {
+				families: [
+					"Font Awesome 5 Solid",
+					"Font Awesome 5 Regular",
+					"Font Awesome 5 Brands",
+					"simple-line-icons"
+				],
+				urls: ["/assets/css/fonts.min.css"]
+			},
+			active: function () {
+				sessionStorage.fonts = true;
+			}
+		});
+	</script>
+
+	<!-- CSS Files -->
+	<link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="/assets/css/plugins.min.css" />
+	<link rel="stylesheet" href="/assets/css/kaiadmin.min.css" />
+	<link rel="stylesheet" href="/assets/css/demo.css" />
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+	<script>
+		function loadingState() {
+			Swal.fire({
+				title: 'Processing...',
+				text: 'Please wait a moment.',
+				allowOutsideClick: false,
+				didOpen: () => { Swal.showLoading(); }
+			});
+
+			setTimeout(() => Swal.close(), 12000);
+		}
+	</script>
+
+	@if (TempData["Loading"] != null)
+	{
+		<script>
+			Swal.fire({
+				title: 'Processing...',
+				text: 'Please wait a moment.',
+				allowOutsideClick: false,
+				didOpen: () => { Swal.showLoading(); }
+			});
+			setTimeout(() => Swal.close(), 12000);
+		</script>
+	}
+
+	@if (TempData["Message"] != null && TempData["Icon"] != null && TempData["Title"] != null)
+	{
+		<script>
+			Swal.fire({
+				icon: '@TempData["Icon"]',
+				title: '@TempData["Title"]!',
+				text: '@TempData["Message"]'
+			});
+		</script>
+	}
+
+	<div class="wrapper">
+		<!-- Sidebar -->
+		<div class="sidebar" data-background-color="dark">
+			<div class="logo-header" data-background-color="dark">
+				<a href="/Researcher/" class="logo" style="color:white">
+					<img src="EzyPharm-removebg-preview.png" style="width:60%" class="img-fluid" />
+				</a>
+				<div class="nav-toggle">
+					<button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+					<button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+				</div>
+				<button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+			</div>
+
+			<div class="sidebar-wrapper scrollbar-inner">
+				<div class="sidebar-content">
+					<ul class="nav nav-secondary">
+						<li class="nav-section">
+							<span class="sidebar-mini-icon"><i class="fa fa-ellipsis-h"></i></span>
+							<h4 class="text-section">Tools</h4>
+						</li>
+						<li class="nav-item"><a href="/AdmCategories"><i class="fas fa-layer-group"></i><p>Categories</p></a></li>
+						<li class="nav-item"><a href="/AdmCompanies"><i class="fas fa-th-list"></i><p>Companies</p></a></li>
+						<li class="nav-item"><a href="/AdmMedicines"><i class="fas fa-pen-square"></i><p>Medicines</p></a></li>
+						<li class="nav-item"><a href="/AdmPhysicians"><i class="fas fa-pen-square"></i><p>Physicians</p></a></li>
+						<li class="nav-item"><a href="/AdmUsers"><i class="fas fa-user"></i><p>User</p></a></li>
+						<li class="nav-item"><a href="/Home/Logout"><i class="fas fa-sign-out-alt"></i><p>Logout</p></a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- End Sidebar -->
+
+		<div class="main-panel">
+			<div class="main-header">
+				<div class="logo-header" data-background-color="dark">
+					<a href="/" class="logo">
+						<img src="/assets/img/kaiadmin/logo_light.svg" alt="navbar brand" class="navbar-brand" height="20" />
+					</a>
+					<div class="nav-toggle">
+						<button class="btn btn-toggle toggle-sidebar"><i class="gg-menu-right"></i></button>
+						<button class="btn btn-toggle sidenav-toggler"><i class="gg-menu-left"></i></button>
+					</div>
+					<button class="topbar-toggler more"><i class="gg-more-vertical-alt"></i></button>
+				</div>
+
+				<nav class="navbar navbar-header navbar-expand-lg border-bottom">
+					<div class="container-fluid">
+						<ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+							<li class="nav-item dropdown hidden-caret">
+								<a class="nav-link dropdown-toggle profile-pic d-flex align-items-center" data-bs-toggle="dropdown">
+									<div class="avatar-sm me-2">
+										<img src="/assets/img/profile.jpg" class="avatar-img rounded-circle" alt="User Profile">
+									</div>
+									<span class="profile-username d-none d-md-block">
+										<span class="text-muted">Hi,</span>
+										<span class="fw-bold">Researcher</span>
+									</span>
+								</a>
+								<ul class="dropdown-menu dropdown-user animated fadeIn">
+									<li class="user-box px-3 py-2">
+										<div class="d-flex align-items-center">
+											<div class="avatar-lg me-3">
+												<img src="/assets/img/profile.jpg" class="avatar-img rounded" alt="Profile">
+											</div>
+											<div>
+												<h6 class="mb-0">Hizrian</h6>
+												<small class="text-muted">researcher@EzyPharm.com</small><br />
+												<a href="#" class="btn btn-sm btn-secondary mt-1">View Profile</a>
+											</div>
+										</div>
+									</li>
+									<li><hr class="dropdown-divider" /></li>
+									<li><a class="dropdown-item" href="/AdmPhysicians"><i class="fas fa-user-md me-2"></i>Physician</a></li>
+									<li><a class="dropdown-item" href="/Home/Logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+
+			<div class="container">
+				<div class="page-inner">
+					<div class="page-category" style="background-color:white;padding:24px">
+						@RenderBody()
+					</div>
+				</div>
+			</div>
+
+			<footer class="footer">
+				<div class="container-fluid d-flex justify-content-between">
+					<div class="copyright">
+						2025 | &copy; All Rights Reserved | Developed by <a href="#">EzyPharm</a>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<!-- Core JS Files -->
+	<script src="/assets/js/core/jquery-3.7.1.min.js"></script>
+	<script src="/assets/js/core/popper.min.js"></script>
+	<script src="/assets/js/core/bootstrap.min.js"></script>
+	<script src="/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js"></script>
+	<script src="/assets/js/plugin/chart.js/chart.min.js"></script>
+	<script src="/assets/js/plugin/jquery.sparkline/jquery.sparkline.min.js"></script>
+	<script src="/assets/js/plugin/chart-circle/circles.min.js"></script>
+	<script src="/assets/js/plugin/datatables/datatables.min.js"></script>
+	<script src="/assets/js/plugin/bootstrap-notify/bootstrap-notify.min.js"></script>
+	<script src="/assets/js/plugin/jsvectormap/jsvectormap.min.js"></script>
+	<script src="/assets/js/plugin/jsvectormap/world.js"></script>
+	<script src="/assets/js/plugin/gmaps/gmaps.js"></script>
+	<script src="/assets/js/plugin/sweetalert/sweetalert.min.js"></script>
+	<script src="/assets/js/kaiadmin.min.js"></script>
+	@RenderSection("Scripts", required: false)
+</body>
+</html>

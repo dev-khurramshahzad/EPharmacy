@@ -1,0 +1,117 @@
+﻿@model IEnumerable<EPharmacy.Models.Medicine>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<h1>
+    Medicines List
+    <a class="btn btn-primary" style="float:right" asp-action="Create">Create New</a>
+</h1>
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.ImageUrl)
+                </th>
+                <th>Actions</th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Description)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Price)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Stock)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.RequiresPrescription)
+                </th>
+             
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CreatedAt)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CategoryF)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CompanyF)
+                </th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="/DataFiles/@item.ImageUrl" style="width:150px" />
+
+                    </td>
+                    <td>
+
+                        <div class="dropdown">
+                            <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">
+                               Actions
+                            </button>
+                            <ul class="dropdown-menu">
+                              
+                                <li>
+                                    <a class="dropdown-item" asp-action="Edit" asp-route-id="@item.MedicineId">Edit</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-action="Details" asp-route-id="@item.MedicineId">Details</a>
+                                </li>
+                                <li><a class="dropdown-item" asp-action="Delete" asp-route-id="@item.MedicineId">Delete</a></li>
+                            </ul>
+                        </div>
+
+
+                      
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Description)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Price)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Stock)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.RequiresPrescription)
+                    </td>
+                  
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CreatedAt)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CategoryF.CategoryName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CompanyF.CompanyName)
+                    </td>
+
+
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

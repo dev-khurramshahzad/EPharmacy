@@ -1,0 +1,31 @@
+﻿@model IEnumerable<EPharmacy.Models.User>
+<asp:Label ID="lblMessage" runat="server" ForeColor="Red"></asp:Label>
+<br />
+<br />
+
+<asp:Label Text="Username:" runat="server" />
+<br />
+<asp:TextBox ID="txtUsername" runat="server" />
+<br />
+<br />
+
+<asp:Label Text="Email:" runat="server" />
+<br />
+<asp:TextBox ID="txtEmail" runat="server" />
+<br />
+<br />
+
+<asp:Label Text="Password:" runat="server" />
+<br />
+<asp:TextBox ID="txtPassword" runat="server" TextMode="Password" />
+<br />
+<br />
+
+<asp:Label Text="Confirm Password:" runat="server" />
+<br />
+<asp:TextBox ID="txtConfirmPassword" runat="server" TextMode="Password" />
+<br />
+<br />
+
+<asp:Button ID="btnRegister" runat="server" Text="Register" OnClick="btnRegister_Click" />
+

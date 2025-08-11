@@ -1,0 +1,54 @@
+﻿@{
+    var physician = Model; // for readability
+}
+
+<section class="page-title bg-1">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-md-10">
+                <h1 class="text-white text-capitalize">Physician Profile 🩺</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section profile-section py-5" style="background-color: #f9f9f9;">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <!-- Placeholder Image -->
+            <div class="col-md-4 text-center">
+                <img src="/images/default-doctor.png"
+                     alt="@physician?.FullName ?? " Physician""
+                     class="img-fluid rounded-circle shadow"
+                     style="width: 250px; height: 250px; object-fit: cover;">
+            </div>
+
+            <!-- Profile Details -->
+            <div class="col-md-8">
+                <h2 class="fw-bold">@physician?.FullName </h2>
+                <h5 class="text-muted mb-3">@physician?.Specialization </h5>
+
+                <ul class="list-unstyled mb-4 fs-5">
+                    <li>👤 <strong>Gender:</strong> @physician?.Gender </li>
+                    <li>📧 <strong>Email:</strong> <a href="mailto:@physician?.Email">@physician?.Email </a></li>
+                    <li>📞 <strong>Phone:</strong> <a href="tel:@physician?.PhoneNumber">@physician?.PhoneNumber </a></li>
+                    <li>🏠 <strong>Address:</strong> @physician?.Address </li>
+                    <li>🎓 <strong>Qualifications:</strong> @physician?.Qualifications </li>
+                    <li>👨‍⚕️ <strong>Experience:</strong> @(physician?.ExperienceYears ?? 0) years</li>
+                    <li>🗓 <strong>Availability:</strong> @physician?.AvailabilitySchedule </li>
+                    <li>🕒 <strong>Joined:</strong> @(physician?.CreatedAt?.ToString("MMMM dd, yyyy") ?? "N/A")</li>
+                </ul>
+
+                <div class="d-flex flex-wrap gap-2">
+                    @if (!string.IsNullOrEmpty(physician?.Email))
+                    {
+                        <a href="mailto:@physician.Email" class="btn btn-outline-primary">📧 Email</a>
+                    }
+
+                    <a href="/Home/BookAppointment?physicianId=@physician.PhysicianId" class="btn btn-primary">📅 Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

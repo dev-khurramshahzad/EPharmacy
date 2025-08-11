@@ -1,0 +1,76 @@
+﻿@model IEnumerable<EPharmacy.Models.Company>
+
+<style>
+    .service-block {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #fff;
+        transition: box-shadow 0.3s ease;
+        width: 100%;
+    }
+
+        .service-block:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .service-block img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-block .content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+    .title-color {
+        color: #2c3e50;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+</style>
+
+<section class="page-title bg-1">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="block text-center">
+                    <h1 class="text-capitalize text-lg">Companies</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section service-2">
+    <div class="container">
+        <a href="/Home">Home</a>
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-3 col-md-6 col-sm-6 mb-4 d-flex">
+                    <div class="service-block">
+                        <a href="@Url.Action("ByCompany", "Home", new { companyId = item.CompanyId })">
+                            <img src="/DataFiles/@item.ImageUrl" alt="@item.CompanyName" />
+                        </a>
+
+                        <div class="content">
+                            <h4 class="title-color">@item.CompanyName</h4>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

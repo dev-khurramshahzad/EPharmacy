@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="description" content="">
+	<meta name="author" content="themefisher.com">
+
+	<title>EzyPharm- The Heart Of HealtCare</title>
+
+	<!-- Favicon -->
+	<link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+
+	<!-- bootstrap.min css -->
+	<link rel="stylesheet" href="/plugins/bootstrap/css/bootstrap.min.css">
+	<!-- Icon Font Css -->
+	<link rel="stylesheet" href="/plugins/icofont/icofont.min.css">
+	<!-- Slick Slider  CSS -->
+	<link rel="stylesheet" href="/plugins/slick-carousel/slick/slick.css">
+	<link rel="stylesheet" href="/plugins/slick-carousel/slick/slick-theme.css">
+
+	<!-- Main Stylesheet -->
+	<link rel="stylesheet" href="/css/style.css">
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+</head>
+
+<body style="background-color:white" id="top">
+	<script>
+		function loadingState()
+		{
+			Swal.fire({
+				  title: 'Processing...',
+				  text: 'Please wait a moment.',
+				  allowOutsideClick: false,
+				  didOpen: () => {
+					Swal.showLoading();
+				  }
+				});
+
+				// Simulate a 5-second delay
+				setTimeout(function() {
+				  Swal.close(); // Close the loading modal after 5 seconds
+				}, 12000);
+		}
+
+	</script>
+
+	@if (TempData["Message"] != null && TempData["Icon"] != null && TempData["Title"] != null)
+	{
+		<script>
+			Swal.fire({
+				icon: '@TempData["Icon"]',
+				title: '@TempData["Title"]!',
+				text: '@TempData["Message"]'
+			});
+		</script>
+	}
+	<header>
+		<div class="header-top-bar">
+			<div class="container">
+				<div class="row align-items-center">
+					<div class="col-lg-6">
+						<ul class="top-bar-info list-inline-item pl-0 mb-0">
+							<li class="list-inline-item"><a href="mailto:support@gmail.com"><i class="icofont-support-faq mr-2"></i>info@EzyPharm.com</a></li>
+							<li class="list-inline-item">
+								<i class="icofont-location-pin mr-2"></i>Block 5, Building 1, Gujranwala Model Town
+							</li>
+						</ul>
+					</div>
+					<div class="col-lg-6">
+						<div class="text-lg-right top-right-bar mt-2 mt-lg-0">
+							<a href="tel:+3128435384">
+								<span>Call Now : </span>
+								<span class="h4">+(312) 8435 384</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<nav class="navbar navbar-expand-lg navigation" id="navbar">
+			<div class="container">
+				<a class="navbar-brand" href="/Home">
+					<img src="EzyPharm-removebg-preview.png" width="250" alt="" class="img-fluid">
+				</a>
+
+				<button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarmain" aria-controls="navbarmain" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="icofont-navigation-menu"></span>
+				</button>
+
+				<div class="collapse navbar-collapse" id="navbarmain">
+					<ul class="navbar-nav ml-auto">
+						<li class="nav-item active">
+							<a class="nav-link" href="/Home">Home</a>
+						</li>
+						<li class="nav-item"><a class="nav-link" href="/Home/About">About</a></li>
+						<li class="nav-item"><a class="nav-link" href="/Home/Services">services</a></li>
+						<li class="nav-item"><a class="nav-link" href="/Home/Categories">categories</a></li>
+						<li class="nav-item"><a class="nav-link" href="/Home/Medicines">Medicines</a></li>
+						<li class="nav-item"><a class="nav-link" href="/Home/Companies">Companies</a></li>
+						<li class="nav-item"><a class="nav-link" href="/Home/Physician">Physician</a></li>
+						<li class="nav-item"><a class="nav-link" href="/Home/Contact">Contact</a></li>
+
+						<li class="nav-item">
+							<a class="btn btn-main-2 btn-icon btn-round-full" style="color:white" href="/Home/Login">Login</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+
+
+
+	@RenderBody()
+
+	<!-- footer Start -->
+	<footer class="footer section " style="background-color:white">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-4 mr-auto col-sm-6">
+					<div class="widget mb-5 mb-lg-0">
+						<div class="logo mb-4">
+							<img src="EzyPharm-removebg-preview.png" alt="" class="img-fluid">
+						</div>
+						<p>EzyPharm:
+							Your health,delivered.Trusted medicines,expert advice,and fast care at your doorstep.</p>
+
+
+					</div>
+				</div>
+				<div class="col-lg-1">
+				</div>
+				<div class="col-lg-3 col-md-6 col-sm-6">
+
+					<div class="widget mb-5 mb-lg-0">
+						<h4 class="text-capitalize mb-3">Featured Services</h4>
+						<div class="divider mb-4"></div>
+
+						<ul class="list-unstyled footer-menu lh-35">
+							<li><a href="#">🧠Add Prescription  </a></li>
+							<li><a href="#">📊 Consult A Physician</a></li>
+							<li><a href="#">🔬 Deliver Medicine</a></li>
+							<li><a href="#">🛡️ Secure User Access</a></li>
+						</ul>
+					</div>
+				</div>
+
+
+
+				<div class="col-lg-4 col-md-6 col-sm-6">
+					<div class="widget widget-contact mb-5 mb-lg-0">
+						<h4 class="text-capitalize mb-3">Get in Touch</h4>
+						<div class="divider mb-4"></div>
+
+						<div class="footer-contact-block mb-4">
+							<div class="icon d-flex align-items-center">
+								<i class="icofont-email mr-3"></i>
+								<span class="h6 mb-0">Support Available for 24/7</span>
+							</div>
+							<h4 class="mt-2"><a href="tel:+0312 8435284">info@EzyPharm.com</a></h4>
+						</div>
+
+						<div class="footer-contact-block">
+							<div class="icon d-flex align-items-center">
+								<i class="icofont-support mr-3"></i>
+								<span class="h6 mb-0">Mon to Fri : 08:30 - 18:00</span>
+							</div>
+							<h4 class="mt-2"><a href="tel:+3128435384">+(312) 8435 384</a></h4>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer-btm py-4 mt-5">
+				<div class="row align-items-center justify-content-between">
+					<div class="col-lg-12">
+						<div class="copyright">
+							&copy; Copyright Reserved to <span class="text-color">EzyPharm</span>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="row">
+					<div class="col-lg-4">
+						<a class="backtop js-scroll-trigger" href="#top">
+							<i class="icofont-long-arrow-up"></i>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+
+	<!--
+	Essential Scripts
+	=====================================-->
+	<!-- Main jQuery -->
+	<script src="/plugins/jquery/jquery.js"></script>
+	<!-- Bootstrap 4.3.2 -->
+	<script src="/plugins/bootstrap/js/popper.js"></script>
+	<script src="/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script src="/plugins/counterup/jquery.easing.js"></script>
+	<!-- Slick Slider -->
+	<script src="/plugins/slick-carousel/slick/slick.min.js"></script>
+	<!-- Counterup -->
+	<script src="/plugins/counterup/jquery.waypoints.min.js"></script>
+
+	<script src="/plugins/shuffle/shuffle.min.js"></script>
+	<script src="/plugins/counterup/jquery.counterup.min.js"></script>
+	<!-- Google Map -->
+	<script src="/plugins/google-map/map.js"></script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA&callback=initMap"></script>
+
+	<script src="/js/script.js"></script>
+	<script src="/js/contact.js"></script>
+	@RenderSection("Scripts", required: false)
+
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+﻿@model IEnumerable<EPharmacy.Models.Physician>
+
+@* Physician Section *@
+<section class="page-title bg-1">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <div class="block">
+                    <h1 class="text-capitalize text-lg text-white">Consult a Physician</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background-color: #f9f9f9;">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="fw-bold">Meet Our Expert Physicians</h2>
+                <p class="text-muted">Choose a physician to consult based on your needs</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var physician in Model)
+            {
+                <div class="col-lg-4 col-md-6">
+                    <div class="card shadow-sm h-100 border-0">
+                        <img src="/images/default-doctor.png" class="card-img-top" alt="@physician.FullName" style="height: 280px; object-fit: cover;">
+
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">@physician.FullName</h5>
+                            <p class="card-text text-muted">
+                                @physician.Specialization ?? "General Physician"<br />
+                                @physician.Qualifications ?? "Qualifications not listed"
+                            </p>
+
+                            @if (!string.IsNullOrEmpty(physician.Email))
+                            {
+                                <a href="mailto:@physician.Email" class="btn btn-outline-primary btn-sm me-2">Email</a>
+                            }
+                            @if (!string.IsNullOrEmpty(physician.PhoneNumber))
+                            {
+                                <a href="https://wa.me/@physician.PhoneNumber" class="btn btn-outline-success btn-sm">WhatsApp</a>
+                            }
+
+                            <div class="mt-3">
+                                <a href="/Home/PhysicianDetails/@physician.PhysicianId" class="btn btn-primary btn-sm w-100">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-page bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h2 class="mb-3">Need Personal Medical Advice?</h2>
+                <p class="mb-4">Book an appointment now to consult with one of our experienced physicians.</p>
+                <a href="/Home/BookAppointment" class="btn btn-light btn-lg">Book an Appointment</a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,97 @@
+﻿@model IEnumerable<EPharmacy.Models.CartItem>
+
+<div class="container py-5">
+    <h2 class="mb-4 text-center text-uppercase">Your Cart</h2>
+
+    @if (Model.Count() < 1)
+    {
+        <div class="alert alert-info text-center">Your cart is empty.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover text-center align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Image</th>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal grandTotal = 0;
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        var price = item.medicine?.Price ?? 0;
+                        var total = price * item.quantity;
+                        grandTotal += total;
+                        <tr>
+                            <td>
+                                <img src="/DataFiles/@item.medicine?.ImageUrl" alt="Product" class="img-thumbnail" style="width: 80px;" />
+                            </td>
+                            <td>@item.medicine?.Name</td>
+                            <td>Rs. @price.ToString("N2")</td>
+                            <td>
+                                <a href="/Home/QtyMinus/@item.medicine.MedicineId" class="btn btn-sm btn-danger">-</a>
+                                <input type="text" value="@item.quantity" class="form-control text-center d-inline-block" style="width: 60px;" disabled />
+                                <a href="/Home/QtyPlus/@item.medicine.MedicineId" class="btn btn-sm btn-success">+</a>
+                            </td>
+                            <td>Rs. @total.ToString("N2")</td>
+                            <td>
+                                <a href="/Home/Remove/@item.medicine.MedicineId" class="btn btn-outline-danger btn-sm">Remove</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Grand Total -->
+        <div class="row justify-content-end">
+            <div class="col-md-6 col-lg-4">
+                <div class="bg-secondary text-white rounded px-4 py-3 d-flex justify-content-between">
+                    <span class="fw-bold">Grand Total:</span>
+                    <span class="fw-bold">Rs. @grandTotal.ToString("N2")</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Section -->
+        <div class="row justify-content-end mt-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <form action="/Home/Checkout">
+                            <input type="hidden" name="GrandTotal" value="@grandTotal" />
+
+                            <div class="mb-3">
+                                <label class="fw-bold mb-2">Select Payment Method</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" checked name="PaymentMethod" value="COD" id="paymentCOD">
+                                    <label class="form-check-label" for="paymentCOD">
+                                        Cash on Delivery
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 mb-2 fw-bold rounded-pill">
+                                Proceed to Checkout
+                            </button>
+                        </form>
+
+                        <a href="/Home/Medicines" class="btn btn-outline-secondary w-100 fw-bold rounded-pill">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    }
+</div>

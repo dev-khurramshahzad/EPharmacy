@@ -1,0 +1,4 @@
+gender,age,hypertension,heartdisease,evermarried,worktype,residence,avggluco,bmi,smokingststatus,label
+1,67,0,1,1,0,1,228.69,36.6,1,1
+0,61,0,0,1,1,0,202.21,0.0,2,1
+1,80,0,1,1,0,0,105.92,32.5,2,1
